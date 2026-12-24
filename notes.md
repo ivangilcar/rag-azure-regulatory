@@ -22,3 +22,22 @@
 - Monthly budget: 20 CHF with alerts at 25%, 50%, 80% and 100%
 - Azure AI Search on the Free tier only (no Basic or higher)
 - All resources in one resource group so they can be deleted at once
+
+## Day 2 – Search, storage and corpus
+- Azure AI Search: search-rag-ivan (Free tier, Sweden Central), keyless auth enabled (aadOrApiKey)
+- Storage account: stragivan16 (Standard_LRS, public blob access disabled), container: documents
+- Roles: Search Service Contributor, Search Index Data Contributor, Storage Blob Data Contributor
+- Corpus: 37 public FINMA circulars uploaded to Blob Storage, tracked in data/sources.csv
+  - Batch 1 (15 docs, ~235 pages): banking + AML/conduct, 9 English / 6 German
+  - Batch 2 (9 docs): remaining banking + conduct circulars
+  - Excluded (13 docs): insurance and pension circulars
+- PDFs are not committed to Git (data/raw/ is ignored)
+
+## Architecture decision: push-based indexing
+- Chunking and embeddings are done in Python and pushed to the index,
+  instead of an AI Search indexer with integrated vectorization.
+- Why: full control over chunking and metadata (circular, page, language),
+  easy to experiment and evaluate, no dependency on features limited in the Free tier.
+- Multilingual corpus (EN + DE): evaluate cross-lingual retrieval
+  (English question -> German source).
+- Table-heavy circulars (2020/1 accounting, 2008/14 reporting) left out of batch 1.
