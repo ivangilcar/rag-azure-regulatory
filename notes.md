@@ -41,3 +41,7 @@
 - Multilingual corpus (EN + DE): evaluate cross-lingual retrieval
   (English question -> German source).
 - Table-heavy circulars (2020/1 accounting, 2008/14 reporting) left out of batch 1.
+- Index size (batch 1): 514 chunks, 10.3 MB of 50 MB Free-tier storage (21%), vector index 9.1 MB
+  -> ~20 KB per chunk, ~90% of it is the 1536-dim vector
+  -> Batch 2 (~145 pages, ~320 chunks) fits: estimated total ~17 MB
+- scripts/index_stats.py: quick check of index size and Free-tier usage
